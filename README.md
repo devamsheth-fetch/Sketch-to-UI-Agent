@@ -1,66 +1,117 @@
-# 🎨 Iterative Whiteboard-to-Code Validator (Modular)
+# 🎨 Sketch-to-UI Agent (Modular ASI1)
 
-An autonomous LangGraph agent that converts wireframes into clean React/Tailwind code, with a Fetch.ai uAgent wrapper for ASI1 connectivity.
+An autonomous LangGraph-powered AI agent that converts **UI sketches, wireframes, and whiteboard drawings** into clean, functional React/Tailwind code. Wrapped in a Fetch.ai `uAgent` for seamless connectivity with the ASI1 ecosystem.
 
-```
-Wireframe ─► [ ASI1 Bridge ] ─► [ Brain Agent ] ─► [ Showroom ]
+```mermaid
+graph LR
+    User[Sketch/Text] --> Bridge[ASI1 uAgent Bridge]
+    Bridge --> Workflow[LangGraph Workflow]
+    subgraph "Core Agent Brain"
+        Workflow --> Designer[Designer Agent]
+        Designer --> RAG[(ChromaDB RAG)]
+        Workflow --> Coder[Coder Agent]
+        Coder --> Tracker[Dependency Tracker]
+        Workflow --> Critic[Critic Agent]
+    end
+    Workflow --> Export[ZIP Export / Hosting]
+    Export --> User
 ```
 
 ---
 
-## Technical Stack & Modular Logic
+## 🚀 Key Features
 
-- **Brain (`brain/`)**: The core LangGraph agent. It contains the thinking process (logic), the abilities (skills), and the memory (state).
-- **Bridge (`bridge/`)**: The connectivity layer. A Fetch.ai `uAgent` wrapper that makes the Brain accessible via the ASI1 interface.
-- **Showroom (`showroom/`)**: The delivery layer. A live-generated gallery of your UI previews.
-- **Gateway (`gateway/`)**: The infrastructure layer. A background HTTP server that serves the showroom.
+- **Multi-Agent Orchestration**: Specialized agents for design, coding, and quality assurance.
+- **RAG-Powered Design**: Uses **ChromaDB** to retrieve real-world UI patterns and best practices.
+- **Iterative Refinement**: The "Critic" agent reviews generated code and sends it back for fixes until it meets quality standards.
+- **Live Showroom**: Automatic hosting of generated UIs with a unique per-user URL.
+- **Stripe Integration**: Built-in support for paid project downloads.
+- **Universal Connection**: Connects to the **ASI1.ai** interface via the Decentralized Agents (uAgents) protocol.
 
 ---
 
-## Setup & Run
+## 🛠️ Tech Stack
 
-### 1 — Prerequisites
-- Python 3.10+
-- Google API Key (Gemini 2.5 Flash)
+- **Framework**: [uAgents](https://fetch.ai/uagents) (Fetch.ai)
+- **Orchestration**: [LangGraph](https://langchain-ai.github.io/langgraph/) & LangChain
+- **LLM**: Google Gemini 1.5/2.0 Flash
+- **Vector DB**: [ChromaDB](https://www.trychroma.com/)
+- **Hosting**: [FastAPI](https://fastapi.tiangolo.com/) & [Uvicorn](https://www.uvicorn.org/)
+- **Styling**: Tailwind CSS (Pre-configured in generator)
 
-### 2 — Install & Configure
+---
+
+## 📂 Project Structure
+
+```text
+Sketch-to-UI-Agent/
+├── main.py                # Main entry point (Orchestrator)
+├── requirements.txt       # Unified Python dependencies
+├── .env.example           # Configuration template
+├── communication/         # --- Connectivity Layer ---
+│   ├── asi1_uagent.py     # Main uAgent bridge for ASI1
+│   ├── handlers.py        # Message & Payment processing logic
+│   └── export.py          # Project packaging & ZIP upload
+├── core/                  # --- Brain & Logic ---
+│   ├── workflow.py        # LangGraph Workflow Manager
+│   ├── logic.py           # StateGraph definition & Node routing
+│   ├── state.py           # Shared agent memory (AgentState)
+│   ├── rag/               # RAG: UI Patterns & Vector Search
+│   │   ├── chroma_store.py# ChromaDB client & Queries
+│   │   └── seed_db.py     # Database population script
+│   └── skill_agents/      # Modular specialized sub-agents
+│       ├── designer.py    # Architecture & UI Blueprint
+│       ├── coder.py       # Code Implementation (React/Tailwind)
+│       └── critic.py      # Quality Control & Linter
+└── hosting/               # --- Delivery Layer ---
+    └── provider.py        # Dynamic hosting for project previews
+```
+
+---
+
+## ⚙️ Setup & Installation
+
+### 1. Prerequisites
+- Python **3.10+**
+- [Google Gemini API Key](https://aistudio.google.com/apikey)
+- Node.js (Optional, only needed if running local builds)
+
+### 2. Install Dependencies
 ```powershell
 pip install -r requirements.txt
 playwright install chromium
-Copy-Item .env.example .env
-# Fill in GOOGLE_API_KEY and AGENT_SEED in .env
 ```
 
-### 3 — Launch the Orchestrator
+### 3. Configure Environment
+Copy the example environment file and fill in your keys:
+```powershell
+cp .env.example .env
+```
+*Required fields:* `GOOGLE_API_KEY`, `AGENT_SEED`, `STRIPE_API_KEY`.
+
+### 4. Initialize Vector Database
+Populate the local pattern library for the RAG system:
+```powershell
+python core/rag/seed_db.py
+```
+
+### 5. Launch the Agent
 ```powershell
 python main.py
 ```
-
-This single command starts the Brain, the Gateway, and the ASI1 Bridge.
-
----
-
-## Project Structure
-
-```
-Mock-ui Agent/
-├── main.py                # Single-click entry point
-├── models.py              # Shared communication models
-├── .env                  # Project configuration
-├── brain/                 # --- Core Agent Logic ---
-│   ├── agent.py           # BrainAgent (LangGraph interface)
-│   ├── logic.py           # Thinking process (StateGraph)
-│   ├── skills.py          # Abilities (Coder, Renderer, Critic)
-│   └── state.py           # Memory (State Definition)
-├── bridge/                # --- Connectivity Bridge ---
-│   └── asi1_uagent.py     # ASI1 / uAgents wrapper
-├── gateway/               # --- Infrastructure ---
-│   └── provider.py        # Showroom delivery (HTTP server)
-└── showroom/              # --- Output Gallery ---
-    └── index.html         # Live-generated UI preview
-```
+This single command starts the uAgent bridge, the internal LangGraph workflow, and the local hosting provider.
 
 ---
 
-## Usage (ASI1)
-Message your agent on [ASI1.ai](https://asi1.ai) with an image or text description to trigger the iterative validation loop.
+## 💬 Usage
+
+1. **Connect via ASI1**: Message your agent on [ASI1.ai](https://asi1.ai).
+2. **Send a Sketch**: Upload an image of a whiteboard layout or provide a detailed text description.
+3. **Iterative Feedback**: The agent will generate a blueprint first, then the code. You can ask for modifications (e.g., "Make the sidebar dark mode" or "Move the CTA button to the top").
+4. **Download**: Once satisfied, the agent can provide a direct download link for the full project ZIP.
+
+---
+
+## ⚖️ License
+
+MIT License - Created for the Fetch.ai ASI1 Ecosystem.
