@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables
+.env
+.env.production
+.env.local
+.env.*.local
+
+# Sensitive files
+private_keys.json
+private_key.json
+keys.json
+*key.json
+*.json
+!requirements.json
+!package.json
+!manifest.json
+!agent_data.json
+agent*_data.json
+
+# Logs
+*.log
+logs/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+Thumds.db
+Icon?
+ehthumbs.db
+
+# VS Code
+.vscode/
+
+# IntelliJ
+.idea/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# User-specific files
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+test_export_dir/
+
+# Local databases and stores
+chroma_data/
+**/chroma_data/
+*.sqlite
+*.db
+!seed_db.py
